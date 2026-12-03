@@ -66,7 +66,9 @@ days. `system_log/list` groups entries by logger and source with a count since
 the last restart, so one entry can mix unrelated failures. When several cloud
 integrations log DNS timeouts or "Network unreachable" at the same instant,
 inspect the host's DNS with `ha dns info` and `ha dns logs` before blaming a
-provider.
+provider. See [ha-forensics.md](references/ha-forensics.md) for durable
+template dry-run, history API, HA OS SSH, recorder-lock recovery, and
+in-memory Lovelace preview patterns.
 
 Repeat the opt-in metadata-only live checks with:
 
