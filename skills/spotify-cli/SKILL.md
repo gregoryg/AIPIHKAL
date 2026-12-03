@@ -8,44 +8,18 @@ description: Use the standalone spotify-cli JSON CLI for Spotify authentication,
 Use `spotify-cli` as the account-level Spotify control surface. Prefer compact JSON
 and the fewest commands that safely answer or perform the request.
 
-## Locate the tool
-
-Check before planning a command sequence:
-
-1. `command -v spotify-cli`
-2. a user-provided checkout's `.venv/bin/spotify-cli` or `venv/bin/spotify-cli`
-3. `python -m spotify_cli` when that module is already available
-
-If none exists, state exactly what was checked. Do not invent playback, search, or
-library results. Only discuss installation when the user asks for setup help.
-
-## Default invocation
-
-Use compact JSON for agent work:
-
-```bash
-spotify-cli --compact COMMAND
-```
-
 ## Fast paths: playback requests
 
-Assume `spotify-cli` is installed, authenticated and available on PATH.
+Assume `spotify-cli` is installed, authenticated, and available on `PATH`.
 
 For ordinary playback actions, execute the known command directly. Do **not** call
-`--help`, `devices list`, `playback current`, or search separately unless the
-request is ambiguous or the command fails.
+`command -v`, `--help`, `devices list`, `playback current`, or search separately
+unless the request is ambiguous or the command fails.
 
-### Known device aliases
-
-| Name           | Device ID                                | Area                           |
-|----------------|------------------------------------------|--------------------------------|
-| excession      | 008afef11e0d804b86c7e72974015f06013a7158 | laptop                         |
-| Rozi Office    | 3c9a855de1f6f7087a144d9d4dd2a66f16673723 | Rozi office, Rochelle's office |
-| Pancho + Lefty | d8af1fb21efb27793b55b31d2b3e4c74e113f796 | Bedroom                        |
-| Music Room     | 928bd169ef769ef083ee9dbcab2c4e28a5c7e528 | Music Room, North Living Room  |
-| Kitchen        | f02e9b67c561fd4ba27baede3ac0d669e3605652 | Kitchen                        |
-| PanchoSanza    | 167c8576bfce8918e0dd544f298b71800914cec9 | Greg's phone                   |
-
+If a loaded private home companion skill provides exact Spotify Connect device IDs
+(and room/phonetic aliases), use those IDs directly without calling `devices list`
+first. Fall back to `devices list` only when a requested device is absent from the
+companion table or transfer/playback fails.
 
 ### Direct patterns
 
@@ -56,18 +30,30 @@ spotify-cli --compact search-and-play --type artist \
   --device-id DEVICE_ID "ARTIST"
 ```
 
+Play a genre, mood, or style playlist on a named device:
+
+```bash
+spotify-cli --compact search-and-play --type playlist \
+  --device-id DEVICE_ID "GENRE OR MOOD"
+```
+
 Move current playback to a named device and keep it playing:
 
 ```bash
 spotify-cli --compact devices transfer DEVICE_ID --play
 ```
 
-For these patterns, use the device ID from the alias table directly. Fall back to
-`devices list` only when the requested name is absent from the table or transfer
-fails.
+For a documented fast path, run it directly. Inspect `spotify-cli COMMAND --help`
+only when the needed syntax is not documented, an option is uncertain, or the
+direct command fails.
 
+## Default invocation
 
-For a documented fast path, run it directly. Inspect =spotify-cli COMMAND --help= only when the needed syntax is not documented, an option is uncertain, or the direct command fails.
+Use compact JSON for agent work:
+
+```bash
+spotify-cli --compact COMMAND
+```
 
 ## Choose the shortest path
 
@@ -85,7 +71,10 @@ For a documented fast path, run it directly. Inspect =spotify-cli COMMAND --help
 | Manage followed artists                             | `artists list-followed/follow/unfollow`                                         |
 | Inspect a podcast                                   | `search --type show`, then `shows episodes`                                     |
 
-## Authentication
+## Authentication and troubleshooting
+
+If `spotify-cli` is not on `PATH`, check a user-provided checkout's
+`.venv/bin/spotify-cli` or `python -m spotify_cli`; do not invent results.
 
 Start diagnosis with:
 
