@@ -48,25 +48,30 @@ only when the needed syntax is not documented, an option is uncertain, or the
 direct command fails.
 
 ## Default invocation
-
-Use compact JSON for agent work:
+Use `--compact` for single-line JSON
 
 ```bash
 spotify-cli --compact COMMAND
 ```
 
+There is a `--full` option for Spotifies unmodified Web API payload that includes
+`available_markets`, `images`, `href`, `external_urls`, `html_description`, and Spotify's duplicate
+playlist `tracks`/`items` fields.  Output is very verbose and is not needed under normal use.
+
 ## Choose the shortest path
 
 | User intent                                         | Command                                                                         |
 |-----------------------------------------------------|---------------------------------------------------------------------------------|
-| What is playing?                                    | `playback current`                                                              |
+| Full playback state (device, context, shuffle)      | `playback state`                                                                |
+| What track/episode is playing?                      | `playback current`                                                              |
+| Recently played history                             | `playback recently-played --limit 20`                                           |
 | Pause, resume, skip, change volume                  | `playback pause/play/next/previous/volume`                                      |
 | Find and immediately play a likely result           | `search-and-play`                                                               |
 | Inspect candidates without playing                  | `search` or `search-and-play --dry-run`                                         |
 | Start new content on a named Spotify Connect device | `devices list`, then pass `--device-id` to `search-and-play` or `playback play` |
 | Move existing playback to another device            | `devices transfer`                                                              |
 | Inspect or add to the queue                         | `queue get` or `queue add`                                                      |
-| Manage playlists                                    | `playlists ...`                                                                 |
+| Inspect, create, or edit playlists                  | `playlists list/get/create/add-items/remove-items/update`                       |
 | Manage saved tracks, albums, shows, or episodes     | `library ...`                                                                   |
 | Manage followed artists                             | `artists list-followed/follow/unfollow`                                         |
 | Inspect a podcast                                   | `search --type show`, then `shows episodes`                                     |
@@ -75,6 +80,13 @@ spotify-cli --compact COMMAND
 
 Try `/usr/local/bin/spotify-cli`, then look on `PATH`, check a user-provided checkout's
 `.venv/bin/spotify-cli` or `python -m spotify_cli`; do not invent results.
+
+`spotify-cli` requires network access plus read/write access to
+`${XDG_CONFIG_HOME:-~/.config}/spotify-cli/spotify-cli.conf` and
+`${XDG_CACHE_HOME:-~/.cache}/spotify-cli/token.json`. In sandboxed agent
+harnesses, a `"Spotify client id is not configured"` error may mean the
+sandbox blocked `~/.config` rather than missing local credentials—retry
+unsandboxed before debugging auth.
 
 Start diagnosis with:
 
@@ -171,8 +183,11 @@ Resolve exact item and playlist identifiers before mutation:
 
 ```bash
 spotify-cli --compact playlists list --limit 50
+spotify-cli --compact playlists get PLAYLIST_ID
+spotify-cli --compact playlists create "NAME" --private --description "..."
 spotify-cli --compact playlists add-items PLAYLIST_ID spotify:track:...
 spotify-cli --compact playlists remove-items PLAYLIST_ID spotify:track:...
+spotify-cli --compact playlists update PLAYLIST_ID --name "NEW" --public
 ```
 
 Saved items use the `library` family:
