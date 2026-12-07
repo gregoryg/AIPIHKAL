@@ -73,7 +73,7 @@ spotify-cli --compact COMMAND
 
 ## Authentication and troubleshooting
 
-If `spotify-cli` is not on `PATH`, check a user-provided checkout's
+Try `/usr/local/bin/spotify-cli`, then look on `PATH`, check a user-provided checkout's
 `.venv/bin/spotify-cli` or `python -m spotify_cli`; do not invent results.
 
 Start diagnosis with:
