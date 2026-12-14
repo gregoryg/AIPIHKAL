@@ -16,3 +16,6 @@ skills/webapp-testing/
 skills/casona-ranona-home/
 # Legacy home-context appendices (may contain private information)
 skills/hass-cli/*-home.md
+## Planning for skills
+skills/**/*PLANNING.org
+skills/**/*TASKS.org
