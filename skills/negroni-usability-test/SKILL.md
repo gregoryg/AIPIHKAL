@@ -1,5 +1,5 @@
 ---
-name: negroni-test
+name: negroni-usability-test
 description: Run a UX/maintainability test (eg a Negroni test) or cold-start usability review of a CLI, UI, runbook, or workflow. Use when asked whether someone can find, understand, safely resume, or recover a task after time away, without developer context or shell history.  Remember the implementer is not the most reliable source for whether clarity and maintainability are being prioritized!
 ---
 
